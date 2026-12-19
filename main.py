@@ -13,8 +13,8 @@ clock = pygame.time.Clock()
 
 # Player
 w, h = 100, 100
-x = (WIDTH - w) / 2
-y = (HEIGHT - h) / 2
+x = (WIDTH - w) // 2
+y = (HEIGHT - h) // 2
 player = pygame.Rect(x, y, w, h)
 
 # 2. Game loop
