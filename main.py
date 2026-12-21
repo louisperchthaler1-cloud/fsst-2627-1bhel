@@ -2,7 +2,7 @@ import pygame
 
 pygame.init() 
 
-# settings
+# Settings
 FPS = 60
 PLAYER_SPEED = 5
 
@@ -39,10 +39,20 @@ while running:
         player.y -= PLAYER_SPEED
     if keys[pygame.K_s]:
         player.y += PLAYER_SPEED
+
+    # Border
+    if player.left < 0:
+        player.left = 0
+    if player.right > WIDTH:
+        player.right = WIDTH
+    if player.top < 0:
+        player.top = 0
+    if player.bottom > HEIGHT:
+        player.bottom = HEIGHT
     
     # Rendering
     screen.fill((0, 0, 0))
-    pygame.draw.rect(screen, (255, 150, 0), player)
+    pygame.draw.rect(screen, (255, 0, 0), player)
     pygame.display.flip()
     clock.tick(FPS)
             
